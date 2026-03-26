@@ -1,22 +1,27 @@
-#include "stm32f4xx_hal.h"
+#include "stm32f3xx_hal.h"
+#include "stdio.h"
+
+#include "my_uart/my_uart.h"
+#include "my_interrupt/my_interrupt.h"
+#include "my_timer/my_timer.h"
+#include "my_buzzer/my_buzzer.h"
 
 int main(void)
 {
   HAL_Init();
-
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
-  GPIO_InitTypeDef GPIO_InitStruct;
+  init_uart2();
 
-  GPIO_InitStruct.Pin = GPIO_PIN_4;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_PULLUP;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  init_my_interrupt();
+  init_my_timer();
+  init_my_buzzer();
+
+  printf("UART is READY\r\n");
 
   while (1)
   {
-    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_4);
+
     HAL_Delay(1000);
   }
 }
