@@ -15,6 +15,9 @@ void display_datetime(uint8_t day_of_week,
                       uint16_t year,
                       uint8_t hours,
                       uint8_t minutes,
-                      uint8_t seconds);
+                      uint8_t seconds,
+                      float temperature_c,
+                      float humidity_rh,
+                      float pressure_hpa);
 
 #endif
